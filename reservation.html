@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご予約・アクセス｜Trattoria SOLE（トラットリア ソーレ）代々木上原</title>
+  <meta name="description" content="東京・代々木上原のイタリアン「Trattoria SOLE」のご予約ページ。ランチ・ディナー・記念日コースのオンライン予約リクエスト、お電話予約、アクセス情報をご案内します。">
+  <meta property="og:title" content="ご予約・アクセス｜Trattoria SOLE">
+  <meta property="og:description" content="記念日ディナーやワインを楽しむ夜の席予約はこちらから。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">メインコンテンツへ移動</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <a href="index.html" class="brand-logo" aria-label="Trattoria SOLE トップページ">
+        <span class="brand-logo-main">Trattoria SOLE</span>
+        <span class="brand-logo-sub">Yoyogi-Uehara &bull; Dal 2011</span>
+      </a>
+
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <ul class="header-nav-list">
+          <li><a href="index.html" class="header-nav-link">トップ</a></li>
+          <li><a href="menu.html" class="header-nav-link">メニュー</a></li>
+          <li><a href="wine.html" class="header-nav-link">ワイン</a></li>
+          <li><a href="reservation.html" class="header-nav-link" aria-current="page">ご予約</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <a href="reservation.html" class="header-cta" aria-label="オンライン予約ページへ">ご予約</a>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <a href="index.html">トップ</a>
+    <a href="menu.html">メニュー</a>
+    <a href="wine.html">ワイン</a>
+    <a href="reservation.html" aria-current="page">ご予約</a>
+    <a href="tel:03-0000-0000" style="border-bottom: none; color: #C9A96E;">お電話：03-XXXX-XXXX（仮）</a>
+  </div>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="images/interior-candle.jpg" alt="ご予約をお待ちしております" class="photo-warm">
+      </div>
+      <div class="container page-hero-inner">
+        <p class="page-hero-en">Prenotazione</p>
+        <h1 class="page-hero-title">ご予約・店舗案内</h1>
+        <p class="page-hero-desc">大切な日のディナーやご会食のご予約を承ります。</p>
+      </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section class="section">
+      <div class="container-narrow">
+        <div class="notice-banner" role="note">
+          <strong>【デモサイトに関するご注意】</strong><br>
+          こちらの予約フォームは制作デモ用のUIです。実際の予約システムとは連携しておらず、送信ボタンを押しても<strong>予約は確定いたしません</strong>。また、入力された個人情報は外部サーバーへ送信・保存されませんのでご安心ください。
+        </div>
+
+        <!-- Step 1: Input Form -->
+        <div id="reservationInputStep" class="form-box reveal">
+          <header class="section-header" style="margin-bottom: 36px;">
+            <span class="section-en">Richiesta di Prenotazione</span>
+            <h2 class="section-title">オンライン予約フォーム</h2>
+            <div class="gold-rule"></div>
+          </header>
+
+          <form id="reservationForm" novalidate>
+            <div class="form-grid">
+              <!-- Date -->
+              <div class="form-group">
+                <label for="resDate" class="form-label">ご希望日<span class="required-tag">必須</span></label>
+                <input type="date" id="resDate" name="resDate" class="form-control" required>
+                <span id="resDateError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Guests -->
+              <div class="form-group">
+                <label for="resGuests" class="form-label">人数<span class="required-tag">必須</span></label>
+                <select id="resGuests" name="resGuests" class="form-control" required>
+                  <option value="">人数をお選びください</option>
+                  <option value="1">1名様</option>
+                  <option value="2" selected>2名様</option>
+                  <option value="3">3名様</option>
+                  <option value="4">4名様</option>
+                  <option value="5">5名様</option>
+                  <option value="6">6名様</option>
+                  <option value="7">7名様</option>
+                  <option value="8">8名様</option>
+                </select>
+                <span id="resGuestsError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Period (Lunch / Dinner) -->
+              <div class="form-group">
+                <span class="form-label">ご希望時間帯<span class="required-tag">必須</span></span>
+                <div class="period-toggle">
+                  <div class="period-option">
+                    <input type="radio" id="periodLunch" name="resPeriod" value="lunch">
+                    <label for="periodLunch">ランチ<br><span style="font-size: 0.78rem;">11:30 - 14:00</span></label>
+                  </div>
+                  <div class="period-option">
+                    <input type="radio" id="periodDinner" name="resPeriod" value="dinner" checked>
+                    <label for="periodDinner">ディナー<br><span style="font-size: 0.78rem;">17:30 - 22:00</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Time Slot -->
+              <div class="form-group">
+                <label for="resTime" class="form-label">ご希望時間<span class="required-tag">必須</span></label>
+                <select id="resTime" name="resTime" class="form-control" required>
+                  <option value="">ご希望時間をお選びください</option>
+                </select>
+                <span id="resTimeError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Course Selection -->
+              <div class="form-group is-full">
+                <label for="resCourse" class="form-label">コース選択<span class="required-tag">必須</span></label>
+                <select id="resCourse" name="resCourse" class="form-control" required>
+                  <option value="アラカルト">アラカルト（当日お席にてご注文）</option>
+                  <option value="ランチコース（¥3,800）">ランチコース（&yen;3,800）</option>
+                  <option value="ディナーコース（¥8,500）">ディナーコース（&yen;8,500）</option>
+                  <option value="記念日コース（¥12,000）">記念日コース（&yen;12,000）</option>
+                </select>
+                <span id="resCourseError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Name -->
+              <div class="form-group is-full">
+                <label for="resName" class="form-label">お名前<span class="required-tag">必須</span></label>
+                <input type="text" id="resName" name="resName" class="form-control" placeholder="例：山田 太郎" autocomplete="name" required>
+                <span id="resNameError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <label for="resPhone" class="form-label">お電話番号<span class="required-tag">必須</span></label>
+                <input type="tel" id="resPhone" name="resPhone" class="form-control" placeholder="例：090-1234-5678" autocomplete="tel" required>
+                <span id="resPhoneError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="resEmail" class="form-label">メールアドレス<span class="required-tag">必須</span></label>
+                <input type="email" id="resEmail" name="resEmail" class="form-control" placeholder="例：sample@example.com" autocomplete="email" required>
+                <span id="resEmailError" class="error-msg" aria-live="polite"></span>
+              </div>
+
+              <!-- Notes / Allergies -->
+              <div class="form-group is-full">
+                <label for="resNotes" class="form-label">アレルギー・ご要望（任意）</label>
+                <textarea id="resNotes" name="resNotes" rows="4" class="form-control" placeholder="苦手な食材やアレルギー、記念日メッセージプレートのご希望文言などがございましたらご記入ください。"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">入力内容を確認する</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Confirmation View -->
+        <div id="reservationConfirmStep" class="form-box" hidden>
+          <header class="section-header" style="margin-bottom: 24px;">
+            <span class="section-en">Conferma</span>
+            <h2 class="section-title">ご予約内容の確認</h2>
+            <div class="gold-rule"></div>
+            <p class="section-lead">以下の内容でよろしければ「予約リクエストを送信（デモ）」を押してください。</p>
+          </header>
+
+          <table class="confirm-table">
+            <tbody>
+              <tr><th>ご希望日</th><td id="confirmDate"></td></tr>
+              <tr><th>時間帯</th><td id="confirmPeriod"></td></tr>
+              <tr><th>ご希望時間</th><td id="confirmTime"></td></tr>
+              <tr><th>人数</th><td id="confirmGuests"></td></tr>
+              <tr><th>コース</th><td id="confirmCourse"></td></tr>
+              <tr><th>お名前</th><td id="confirmName"></td></tr>
+              <tr><th>お電話番号</th><td id="confirmPhone"></td></tr>
+              <tr><th>メールアドレス</th><td id="confirmEmail"></td></tr>
+              <tr><th>アレルギー・ご要望</th><td id="confirmNotes" style="white-space: pre-wrap;"></td></tr>
+            </tbody>
+          </table>
+
+          <div class="form-actions">
+            <button type="button" id="backToEditBtn" class="btn btn-outline">内容を修正する</button>
+            <button type="button" id="submitDemoBtn" class="btn btn-primary">予約リクエストを送信（デモ）</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Demo Completion Screen -->
+        <div id="reservationDoneStep" class="form-box" hidden style="text-align: center;">
+          <span class="section-en">Grazie Mille</span>
+          <h2 class="section-title" style="margin-bottom: 16px;">予約リクエストを受け付けました（デモ）</h2>
+          <div class="gold-rule" style="margin-bottom: 24px;"></div>
+          <p style="max-width: 560px; margin: 0 auto 18px; color: var(--color-brown-muted);">
+            フォームの入力および送信フローのデモが完了いたしました。<br>
+            ※本画面はデモ表示であり、実際の店舗予約は確定しておりません。入力データは外部に送信・保存されておりません。
+          </p>
+          <div class="form-actions">
+            <button type="button" id="resetFormBtn" class="btn btn-outline">続けて別の日程を試す</button>
+            <a href="index.html" class="btn btn-primary">トップページへ戻る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone, Cancellation Policy & Store Info -->
+    <section id="cancel-policy" class="section section-alt">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-panel reveal">
+            <h3>お電話でのご予約・お問い合わせ</h3>
+            <p style="margin-bottom: 12px;">当日のお席の確認や、7名様以上での貸切・記念日サプライズのご相談は、お電話にてお気軽にお問い合わせください。</p>
+            <p style="font-family: var(--font-en); font-size: 1.7rem; color: var(--color-wine); letter-spacing: 0.08em; margin: 14px 0;">
+              <a href="tel:03-0000-0000">03-XXXX-XXXX</a>
+            </p>
+            <p class="demo-note">※電話番号は制作デモ用の仮番号です。受付時間：10:30 - 22:00（定休日を除く）</p>
+
+            <h3 style="margin-top: 32px;">キャンセルポリシー（仮規定）</h3>
+            <ul style="font-size: 0.9rem; color: var(--color-brown-muted); line-height: 1.9;">
+              <li>&bull; ご予約の変更・キャンセルは、前日の20:00までにご連絡をお願いいたします。</li>
+              <li>&bull; 当日キャンセル・無断キャンセルの場合、コース料金の100%（席のみの場合はお一人様¥3,000）を頂戴する場合がございます。</li>
+              <li>&bull; ご予約時間を15分過ぎてもご連絡がない場合は、キャンセル扱いとさせていただくことがございます。</li>
+            </ul>
+            <p class="demo-note">※上記キャンセルポリシーは制作デモ用の仮規定です。</p>
+          </div>
+
+          <div class="info-panel reveal">
+            <h3>店舗情報・アクセスマップ</h3>
+            <dl style="font-size: 0.93rem; line-height: 1.9;">
+              <dt style="font-weight: 500; color: var(--color-wine);">店名</dt>
+              <dd style="margin-bottom: 10px;">Trattoria SOLE（トラットリア ソーレ）</dd>
+
+              <dt style="font-weight: 500; color: var(--color-wine);">住所（仮）</dt>
+              <dd style="margin-bottom: 10px;">〒151-0064 東京都渋谷区上原1-XX-XX ソレイユ代々木上原 1F</dd>
+
+              <dt style="font-weight: 500; color: var(--color-wine);">アクセス</dt>
+              <dd style="margin-bottom: 10px;">小田急小田原線・東京メトロ千代田線「代々木上原駅」南口より徒歩4分</dd>
+
+              <dt style="font-weight: 500; color: var(--color-wine);">営業時間</dt>
+              <dd>ランチ 11:30 - 14:00（L.O. 13:30）<br>ディナー 17:30 - 22:00（L.O. 21:00）</dd>
+            </dl>
+
+            <div class="map-placeholder">
+              <p style="font-family: var(--font-en); letter-spacing: 0.2em; color: var(--color-wine); margin-bottom: 8px;">ACCESS MAP (PLACEHOLDER)</p>
+              <p style="font-size: 0.88rem; color: var(--color-brown-muted);">代々木上原駅 南口より徒歩4分<br>※正式な店舗住所確定後にGoogleマップを埋め込みます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Common Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo">Trattoria SOLE</p>
+          <div class="footer-info">
+            <p>〒151-0064 東京都渋谷区上原1-XX-XX（仮住所）<br>小田急線・東京メトロ千代田線「代々木上原駅」徒歩4分</p>
+            <p style="margin-top: 10px;">
+              <strong>営業時間</strong><br>
+              ランチ：11:30 - 14:00（L.O. 13:30）<br>
+              ディナー：17:30 - 22:00（L.O. 21:00）<br>
+              定休日：水曜日（仮）
+            </p>
+            <p style="margin-top: 10px;">お電話：<a href="tel:03-0000-0000" style="color: var(--color-gold);">03-XXXX-XXXX</a>（仮番号）</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="index.html">トップページ</a></li>
+            <li><a href="menu.html">お料理メニュー・コース</a></li>
+            <li><a href="wine.html">ワインリスト・ペアリング</a></li>
+            <li><a href="reservation.html">ご予約・アクセス</a></li>
+            <li><a href="reservation.html#cancel-policy">キャンセルポリシー</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Connect &amp; Reserve</p>
+          <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
+            <a href="reservation.html" class="btn btn-gold" style="padding: 12px 26px;">オンライン予約へ</a>
+            <a href="index.html#instagram-placeholder" style="font-size: 0.88rem; border-bottom: 1px solid rgba(201,169,110,0.45); padding-bottom: 2px;">Instagram（仮リンク）</a>
+          </div>
+          <p style="margin-top: 18px; font-size: 0.78rem; color: rgba(245, 230, 211, 0.68);">
+            【プライバシーポリシーのご案内】<br>
+            本サイトはデモ制作物です。予約フォームに入力された個人情報は外部へ送信・保存されません。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Trattoria SOLE. All Rights Reserved. (Demo Website)</p>
+        <p>Yoyogi-Uehara Italian Restaurant</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-bar" aria-label="モバイル予約バー">
+    <a href="tel:03-0000-0000">お電話予約</a>
+    <a href="reservation.html">オンライン予約</a>
+  </nav>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="ページの先頭へ戻る">&#8593;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
